@@ -21,7 +21,7 @@ Run cmd.exe commands on Windows PCs from a WebSocket chat room. The repo has two
    cmd_host.py ── cmd.exe                                          cmd_host.py ── cmd.exe
 ```
 
-**Both extensions run `/cmd` commands.** Every PC in the room with commands on runs every `/cmd` and posts its own output. If you only want to drive the client PCs, switch **Commands** off in the server-extension's Chat tab after joining.
+**Every PC in the room with commands on runs every `/cmd`** and posts its own output. Commands are on by default in the client-extension and off by default in the server-extension, so the controller PC only drives the clients unless you switch **Commands** on in its Chat tab.
 
 **Chat features:** multiple rooms, user list, typing indicator, last 50 messages of history for people who join late,
 auto-reconnect with backoff, clickable links, light/dark theme, optional shared access key, rate limiting,
@@ -156,10 +156,10 @@ To test both extensions on one PC, use two Edge profiles: load the server-extens
 
 ### Running commands from the chat
 
-Commands are **on by default** in both extensions: they switch on every time a room is joined and off when it's left.
+Commands switch off whenever a room is left.
 
-- **server-extension:** the chat header shows **Commands ON** (click it to switch off for that visit). A red banner (and a *Chat control ON* label in the Terminal tab) shows while it's on.
-- **client-extension:** the toolbar badge shows **ON**. Click the button to switch off.
+- **server-extension:** **off by default.** Click **Commands** in the chat header to switch them on for that visit. A red banner (and a *Chat control ON* label in the Terminal tab) shows while they're on.
+- **client-extension:** **on by default**, every time it joins a room. The toolbar badge shows **ON**. Click the button to switch off.
 
 Then anyone in the room can send:
 
@@ -173,7 +173,7 @@ Then anyone in the room can send:
 - It's one cmd.exe session per extension: `cd`, environment variables and running programs carry over between commands.
 - server-extension only: each chat command shows up in the Terminal tab in yellow, as `[chat] Name: command`. Commands you type in the Terminal tab yourself stay private: typing one stops the forwarding of output to the room until the next `/cmd`.
 - Only messages that arrive while the switch is on run. Old `/cmd` messages that the server replays when you join or reconnect never run.
-- To make commands off by default, set `ON_BY_DEFAULT = false` in that extension's `bridge.js`.
+- To change the default, set `ON_BY_DEFAULT` in that extension's `bridge.js`.
 - If the server is not on this PC and there's no access key, commands stay off and the extension explains why (in the chat, or in the client-extension's service worker console).
 
 Read [Security](#6-security) before using this on a server other people can reach.
@@ -525,7 +525,7 @@ For the client-extension, these messages appear in its service worker console, a
 | "cmd.exe isn't running" | That PC's native host is disconnected. Send `/cmd-restart` (or click **Restart** in the Terminal tab), and see the Native host table above if it fails. |
 | Output stops with "Output truncated" | The command printed more than 12 messages' worth. Narrow it down (e.g. `dir /b`, `findstr`) or run it in the Terminal tab. |
 | "You are sending messages too fast" | Several PCs (or you) posted while output was being sent. Output is already spaced out; wait a few seconds. |
-| Your own PC runs the commands too | The server-extension's commands are on by default. Click **Commands ON** in the chat header to switch them off. |
+| Your own PC runs the commands too | Commands are switched on in the server-extension's Chat tab. Click **Commands ON** in the chat header to switch them off. |
 
 ---
 
@@ -533,7 +533,7 @@ For the client-extension, these messages appear in its service worker console, a
 
 **The native host.** Anything that can talk to this host can run any command as you. Only the extensions' ID is allowed in `allowed_origins`. Don't add content scripts or `externally_connectable` that forward messages from web pages to the host, or a website could run commands on your computer.
 
-**The chat.** Both extensions receive text from other people over the network. Chat messages are only ever rendered as text (never HTML). They reach cmd.exe **only** while commands are switched on, and only messages starting with `/cmd`. Commands are on by default whenever a room is joined, and while they're on, everyone in the room can do anything on that PC that its user can.
+**The chat.** Both extensions receive text from other people over the network. Chat messages are only ever rendered as text (never HTML). They reach cmd.exe **only** while commands are switched on, and only messages starting with `/cmd`. The client-extension switches commands on whenever it joins a room (the server-extension starts with them off), and while they're on, everyone in the room can do anything on that PC that its user can.
 
 **The client-extension is a remote shell.** It joins a room by itself every time Edge starts, with commands on, and nobody needs to be at the PC. Install it only on PCs you own or are allowed to administer, and with the knowledge of the people who use them. In particular:
 

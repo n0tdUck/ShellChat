@@ -10,8 +10,8 @@
 //   /cmd-restart      restart cmd.exe (the only way to stop something like ping -t)
 //
 // Safety rules built in here:
-//   - ON by default: switched on every time you join a room (click it to turn it off for that
-//     visit). Switched off when you leave the room.
+//   - OFF by default: click "Commands" in the chat header to switch on for that visit.
+//     Switched off when you leave the room.
 //   - Refuses to switch on without an access key, unless the server is on this PC.
 //   - Only live messages run. History the server replays on (re)join never runs (see chat.js).
 //   - Output messages start with 💻, never with /cmd, so output can't trigger another command.
@@ -52,9 +52,10 @@
 
   ui.toggle.addEventListener('click', () => setEnabled(!enabled));
   chat.onLeave(() => setEnabled(false, { quiet: true }));
-  // On by default: turn on as soon as we've joined. setEnabled still refuses (with a note in the
+  // Off by default: this page usually drives the client PCs, so it shouldn't run their /cmd too.
+  // Set to true to turn on as soon as we've joined. setEnabled still refuses (with a note in the
   // chat) when a remote server has no access key; then you stay at "Commands off".
-  const ON_BY_DEFAULT = true;
+  const ON_BY_DEFAULT = false;
   chat.onJoin(() => { if (ON_BY_DEFAULT) setEnabled(true); });
 
   function setEnabled(on, { quiet = false } = {}) {
