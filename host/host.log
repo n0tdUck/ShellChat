@@ -1,0 +1,16 @@
+[Tue 10/20/2026 13:01:35.81] host launched 
+'..' is not recognized as an internal or external command,
+operable program or batch file.
+[Tue 10/20/2026 13:01:35.95] host exited with code 9009 
+[Tue 10/20/2026 13:04:18.78] host launched 
+'..' is not recognized as an internal or external command,
+operable program or batch file.
+[Tue 10/20/2026 13:04:19.21] host exited with code 9009 
+[Tue 10/20/2026 13:06:34.93] host launched 
+'..' is not recognized as an internal or external command,
+operable program or batch file.
+[Tue 10/20/2026 13:06:35.10] host exited with code 9009 
+[20/10/2026 13:11:56.59] host launched 
+Could not find platform independent libraries <prefix>
+python 3.13.12 at C:\Robot_Owl\repos\ShellChat\test1\python.exe
+[20/10/2026 13:11:58.75] host exited with code 0 

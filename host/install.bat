@@ -7,5 +7,5 @@ if errorlevel 1 (
 ) else (
   echo Registered. Restart Edge, then click the CMD Bridge toolbar button.
 )
-where python >nul 2>nul || echo WARNING: python was not found on PATH. Install Python 3 and tick "Add python.exe to PATH".
+if not exist "%~dp0..\python.exe" echo WARNING: bundled python.exe was not found in "%~dp0..".
 pause
